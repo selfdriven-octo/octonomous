@@ -38,15 +38,11 @@ permalink: "/a2n"
 html{scroll-behavior:smooth; background:#09090f !important; background-image:linear-gradient(#09090f,#09090f) !important; scroll-padding-top:90px}
 body{
   background:#09090f !important; background-image:linear-gradient(#09090f,#09090f) !important; color:var(--text);
-  font-family:'DM Sans',sans-serif; line-height:1.6; overflow-x:hidden; cursor:none; -webkit-font-smoothing:antialiased;
+  font-family:'DM Sans',sans-serif; line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased;
 }
-a{cursor:none; color:inherit; text-decoration:none}
+a{color:inherit; text-decoration:none}
 ::selection{background:var(--octo); color:#06150a}
 
-/* cursor */
-.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;background:var(--octo);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .12s ease,background .2s}
-.cursor-ring{position:fixed;top:0;left:0;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(240,238,255,.3);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .18s ease,width .2s,height .2s,border-color .2s}
-@media (hover:none){body{cursor:auto} a{cursor:auto} .cursor-dot,.cursor-ring{display:none}}
 
 /* reading progress */
 .progress{position:fixed; top:0; left:0; height:3px; width:0%; z-index:1100; background:linear-gradient(90deg,var(--curious),var(--caring),var(--constructive),var(--chill)); transition:width .1s linear}
@@ -449,7 +445,6 @@ article p a:hover{color:var(--octo); border-color:var(--octo)}
 .fig .ax{font-family:'JetBrains Mono',monospace; font-size:12px; fill:var(--muted)}
 .fig .at{font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.08em; fill:var(--muted)}
 .fig .dl{font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; fill:var(--text)}
-.fig .pt{cursor:none}
 
 /* formula */
 .fx-h{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:20px; letter-spacing:-.02em; margin:26px 0 12px}
@@ -564,8 +559,6 @@ ul.plain li::marker{color:var(--octo)}
   <symbol id="sd-mark" viewBox="0 0 736 728"><circle cx="368" cy="366" r="363" fill="currentColor"/><polygon points="184,295 317,162 317,295 184,428" fill="#efefe5"/><polygon points="185,528 453,260 453,395 320,527" fill="#efefe5"/><polygon points="424,527 555,397 555,527" fill="#efefe5"/></symbol>
 </svg>
 
-<div class="cursor-dot" id="cdot"></div>
-<div class="cursor-ring" id="cring"></div>
 <div class="progress" id="progress"></div>
 
 <nav>
@@ -1037,19 +1030,6 @@ ul.plain li::marker{color:var(--octo)}
 </footer>
 
 <script>
-// cursor
-(function(){
-  var dot=document.getElementById('cdot'), ring=document.getElementById('cring');
-  if(!dot) return;
-  var rx=0,ry=0,dx=0,dy=0;
-  document.addEventListener('mousemove',function(e){dx=e.clientX;dy=e.clientY;dot.style.left=dx+'px';dot.style.top=dy+'px';});
-  function loop(){rx+=(dx-rx)*.18;ry+=(dy-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);}
-  loop();
-  document.querySelectorAll('a,.layer,.chip,.box,.stat,.g,.m,.s,.sc,.band,.t,.pt,.q,.v,.n,.def').forEach(function(el){
-    el.addEventListener('mouseenter',function(){ring.style.width='52px';ring.style.height='52px';ring.style.borderColor='rgba(147,221,61,.6)';});
-    el.addEventListener('mouseleave',function(){ring.style.width='34px';ring.style.height='34px';ring.style.borderColor='rgba(240,238,255,.3)';});
-  });
-})();
 // reading progress
 (function(){
   var bar=document.getElementById('progress');
